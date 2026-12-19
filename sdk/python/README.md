@@ -1,14 +1,16 @@
-# PayMind Python SDK (`paymind-sdk`)
+# `paymind-sdk` — Python SDK
 
-Official Python SDK for integrating applications with PayMind AI.
+Official synchronous Python SDK for PayMind AI / PayVigil.
 
 ## Installation
 
 ```bash
-pip install -e sdk/python
+pip install paymind-sdk
+# or from local repo:
+pip install ./sdk/python
 ```
 
-## Quickstart
+## Full Payment Lifecycle & Webhook Example
 
 ```python
 from paymind import PayMind
@@ -18,12 +20,27 @@ client = PayMind(
     base_url="http://localhost:8000",
 )
 
-txn = client.track_payment(
-    transaction_id="TXN1001",
+# 1. Payment Initiated -> Pending -> Success
+client.track_initiated_payment("TXN1001", "PAYU", 1500, "INR")
+client.track_pending_payment("TXN1001", "PAYU", 1500, "INR")
+client.track_success_payment("TXN1001", "PAYU", 1500, "INR")
+
+# 2. Failed Payment (with failure reason)
+client.track_failed_payment("TXN1002", "PAYU", 899, "INR", reason="Card declined")
+
+# 3. Refund Tracking (REQUESTED | PARTIAL | REFUNDED)
+client.track_refund("TXN1001", "PAYU", 1500, "INR", refund_status="REFUNDED")
+
+# 4. Forward Gateway Webhook (success, failed, or refund)
+client.ingest_webhook(
+    payload=webhook_json,
     gateway="PAYU",
-    status="SUCCESS",
-    amount=1500,
-    currency="INR",
+    signature=sig_header,
 )
-print(txn.id, txn.has_status_mismatch)
+```
+
+## Development & Tests
+
+```bash
+pytest
 ```
