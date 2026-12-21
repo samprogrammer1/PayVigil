@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import { AuthProvider } from "@/hooks/useAuth";
+import { APP_NAME } from "@/lib/brand";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "PayMind AI — Payment Intelligence Platform",
+  title: `${APP_NAME} — Payment Intelligence Platform`,
   description:
     "AI-powered payment monitoring, investigation, and finance reconciliation",
 };

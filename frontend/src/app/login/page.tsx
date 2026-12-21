@@ -15,6 +15,7 @@ import {
 } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { useAuth } from "@/hooks/useAuth";
+import { APP_NAME, APP_SHORT_NAME } from "@/lib/brand";
 import { api } from "@/services/api";
 
 type AuthMode = "login" | "register" | "forgot" | "reset" | "invite";
@@ -129,7 +130,7 @@ export default function LoginPage() {
                   ? "Reset Password"
                   : mode === "reset"
                     ? "Set New Password"
-                    : "PayMind AI"}
+                    : APP_NAME}
           </CardTitle>
           <CardDescription>
             {mfaToken
@@ -139,7 +140,7 @@ export default function LoginPage() {
                 : mode === "forgot"
                   ? "Enter your email to receive a password reset link."
                   : mode === "reset"
-                    ? "Choose a new password for your PayMind account."
+                    ? `Choose a new password for your ${APP_SHORT_NAME} account.`
                     : mode === "login"
                       ? "Sign in to your workspace"
                       : "Create your developer or finance account"}

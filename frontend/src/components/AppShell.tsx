@@ -31,6 +31,7 @@ import {
 } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { useAuth } from "@/hooks/useAuth";
+import { APP_INITIAL, APP_NAME, APP_SHORT_NAME } from "@/lib/brand";
 import { cn } from "@/lib/utils";
 import { api } from "@/services/api";
 
@@ -67,7 +68,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   if (loading) {
     return (
       <div className="flex min-h-screen items-center justify-center bg-background text-muted-foreground">
-        Loading PayMind AI...
+        Loading {APP_NAME}...
       </div>
     );
   }
@@ -77,7 +78,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       <div className="flex min-h-screen flex-col items-center justify-center bg-background p-4 sm:p-6">
         <Card className="w-full max-w-md text-center">
           <CardHeader>
-            <CardTitle className="text-2xl">PayMind AI</CardTitle>
+            <CardTitle className="text-2xl">{APP_NAME}</CardTitle>
             <CardDescription>
               Sign in or create an account to access your payment intelligence workspace.
             </CardDescription>
@@ -118,10 +119,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     <>
       <div className="mb-5 flex items-center gap-2.5 px-1">
         <div className="flex h-8 w-8 items-center justify-center rounded-md bg-primary font-mono text-sm font-bold text-primary-foreground">
-          P
+          {APP_INITIAL}
         </div>
         <div>
-          <div className="text-sm font-semibold tracking-tight">PayMind AI</div>
+          <div className="text-sm font-semibold tracking-tight">{APP_NAME}</div>
           <div className="text-[11px] text-muted-foreground">
             Payment Intelligence
           </div>
@@ -251,9 +252,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       <header className="sticky top-0 z-30 flex items-center justify-between border-b border-border bg-card/95 px-4 py-3 backdrop-blur md:hidden">
         <div className="flex items-center gap-2">
           <div className="flex h-7 w-7 items-center justify-center rounded-md bg-primary text-xs font-bold text-primary-foreground">
-            P
+            {APP_INITIAL}
           </div>
-          <span className="text-sm font-semibold">PayMind AI</span>
+          <span className="text-sm font-semibold">{APP_NAME}</span>
         </div>
         <div className="flex items-center gap-2">
           <ThemeToggle iconOnly />
@@ -312,7 +313,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               className="inline-flex items-center gap-1 transition-colors hover:text-foreground"
             >
               <Home className="h-3.5 w-3.5" />
-              <span>PayMind</span>
+              <span>{APP_SHORT_NAME}</span>
             </Link>
             {activeOrg && (
               <>

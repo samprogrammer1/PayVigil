@@ -12,6 +12,7 @@ import {
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/hooks/useAuth";
+import { APP_INITIAL, APP_NAME, APP_SHORT_NAME } from "@/lib/brand";
 import { cn } from "@/lib/utils";
 
 type PreviewTab = "monitor" | "ai" | "reconcile";
@@ -194,10 +195,10 @@ export function LandingPage() {
         <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5 sm:px-6">
           <Link href="/" className="flex items-center gap-2.5">
             <span className="flex h-7 w-7 items-center justify-center rounded-md bg-primary font-mono text-xs font-semibold text-primary-foreground">
-              P
+              {APP_INITIAL}
             </span>
             <span className="text-[15px] font-semibold tracking-tight">
-              PayMind
+              {APP_SHORT_NAME}
             </span>
             <span className="hidden rounded border border-border px-1.5 py-0.5 font-mono text-[10px] uppercase tracking-wider text-muted-foreground sm:inline-block">
               v1.0
@@ -713,7 +714,7 @@ export function LandingPage() {
 
       <footer className="border-t border-border py-8 text-xs text-muted-foreground">
         <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 px-4 sm:flex-row sm:px-6">
-          <span>PayMind AI · Payment Intelligence &amp; Reconciliation</span>
+          <span>{APP_NAME} · Payment Intelligence &amp; Reconciliation</span>
           <span className="inline-flex items-center gap-1.5 font-mono">
             <Terminal className="h-3.5 w-3.5" />
             docker compose up -d --build

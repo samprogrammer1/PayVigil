@@ -12,6 +12,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useAuth } from "@/hooks/useAuth";
+import { APP_NAME, APP_SHORT_NAME } from "@/lib/brand";
 import { cn } from "@/lib/utils";
 import { api } from "@/services/api";
 
@@ -70,7 +71,7 @@ export function FloatingChatbot() {
           text:
             err instanceof Error
               ? err.message
-              : "Could not reach PayMind Assistant.",
+              : `Could not reach ${APP_SHORT_NAME} Assistant.`,
         },
       ]);
     } finally {
@@ -100,7 +101,7 @@ export function FloatingChatbot() {
           <div className="flex items-center gap-2">
             <Bot className="h-4 w-4 text-primary" />
             <div>
-              <div className="text-xs font-semibold">PayMind AI Assistant</div>
+              <div className="text-xs font-semibold">{APP_NAME} Assistant</div>
               <div className="text-[11px] text-muted-foreground">
                 {activeOrg?.name ?? "Workspace"} · Live Data + RAG
               </div>
@@ -219,7 +220,7 @@ export function FloatingChatbot() {
         >
           <MessageSquare className="h-4 w-4" />
           <span className="text-xs font-semibold">
-            {open ? "Close AI" : "Ask PayMind AI"}
+            {open ? "Close AI" : `Ask ${APP_NAME}`}
           </span>
         </Button>
       )}
